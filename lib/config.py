@@ -193,7 +193,7 @@ def _load_config_from_environ(config):
 
     update = {}
     for key, val in config.items():
-        if not isinstance(val, str) or isinstance(val, int):
+        if not isinstance(val, (str, int)) or isinstance(val, bool):
             continue
 
         env_var = _ENV_VAR_PREFIX + "_" + key.replace(".", "_").upper()
