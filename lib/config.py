@@ -214,7 +214,7 @@ def _load_config_from_environ(config):
 
 def _get_nested(data, key):
     """
-    Return value for a hierrachical key (like a.b.c).
+    Return value for a hierarchical key (like a.b.c).
     Return None if nothing found.
     If there is a key with . in the name, and a subdictionary,
     the former is preferred:
