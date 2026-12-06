@@ -142,7 +142,7 @@ SO_NAME = {
 
 
 #
-# conversion of internal programmin language names
+# conversion of internal programming language names
 # into canonical cheat.sh names
 #
 

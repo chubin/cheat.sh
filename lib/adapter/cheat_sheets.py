@@ -1,7 +1,7 @@
 """
 Implementation of the adapter for the native cheat.sh cheat sheets repository,
 cheat.sheets.  The cheat sheets repository is hierarchically structured: cheat
-sheets covering programming languages are are located in subdirectories.
+sheets covering programming languages are located in subdirectories.
 """
 
 # pylint: disable=relative-import
