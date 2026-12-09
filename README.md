@@ -81,6 +81,17 @@ As you can see, you can use both HTTPS and HTTP to access the service, and both 
 
 Here `tar`, `curl`, `rsync`, and `tr` are names of the UNIX/Linux commands you want to get cheat sheets for.
 
+A plain command name can return sheets from multiple sources. To ask for the tldr
+sheet only, prefix the command with `tldr:`:
+
+```sh
+curl https://cheat.sh/tldr:ls
+```
+
+This selects tldr when cheat.sh has a tldr sheet for that command. If the tldr
+sheet isn't available, cheat.sh falls back to its normal results for the command.
+Use the colon before the command name, not `/command/:tldr`.
+
 If you don't know the name of the command you need, you can search for it using the `~KEYWORD` notation.
 For example, to see how you can make `snapshots` of a filesystem/volume/something else:
 ```
