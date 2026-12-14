@@ -93,7 +93,6 @@ _CONFIG = {
         "cheat.sheets",
         "cheat.sheets dir",
         "learnxiny",
-        "rfc",
         "oeis",
         "chmod",
     ],
@@ -126,7 +125,6 @@ _CONFIG = {
     "routing.pre": [
         ("^$", "search"),
         ("^[^/]*/rosetta(/|$)", "rosetta"),
-        ("^rfc/", "rfc"),
         ("^oeis/", "oeis"),
         ("^chmod/", "chmod"),
         ("^:", "internal"),

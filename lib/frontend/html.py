@@ -5,9 +5,9 @@ Configuration parameters:
     path.internal.ansi2html
 """
 
+import html
 import sys
 import os
-import re
 from subprocess import Popen, PIPE
 
 MYDIR = os.path.abspath(os.path.join(__file__, "..", ".."))
@@ -101,13 +101,16 @@ def _render_html(
 
     result = result + "\n$"
     result = _html_wrapper(result)
-    title = "<title>cheat.sh/%s</title>" % query
+    title = "<title>cheat.sh/%s</title>" % html.escape(query, quote=True)
     submit_button = (
         '<input type="submit" style="position: absolute;'
         ' left: -9999px; width: 1px; height: 1px;" tabindex="-1" />'
     )
     topic_list = '<datalist id="topics">%s</datalist>' % (
-        "\n".join("<option value='%s'></option>" % x for x in topics_list)
+        "\n".join(
+            "<option value='%s'></option>" % html.escape(x, quote=True)
+            for x in topics_list
+        )
     )
 
     curl_line = "<span class='pre'>$ curl cheat.sh/</span>"
@@ -121,7 +124,7 @@ def _render_html(
         ' list="topics" autofocus autocomplete="off"/>'
         "%s"
         "</form>"
-    ) % (submit_button, curl_line, query, topic_list)
+    ) % (submit_button, curl_line, html.escape(query, quote=True), topic_list)
 
     edit_button = ""
     if editable:
@@ -135,9 +138,9 @@ def _render_html(
             '<pre style="position:absolute;padding-left:40em;overflow:visible;height:0;">'
             '[<a href="%s" style="color:cyan">edit</a>]'
             "</pre>"
-        ) % edit_page_link
-    result = re.sub("<pre>", edit_button + form_html + "<pre>", result)
-    result = re.sub("<head>", "<head>" + title, result)
+        ) % html.escape(edit_page_link, quote=True)
+    result = result.replace("<pre>", edit_button + form_html + "<pre>", 1)
+    result = result.replace("<head>", "<head>" + title, 1)
     if not request_options.get("quiet"):
         result = result.replace(
             "</body>",
