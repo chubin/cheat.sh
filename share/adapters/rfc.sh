@@ -23,7 +23,9 @@ RFC_get()
   fi
 
   mkdir -p /tmp/RFC_get
-  local WEB_RESP="/tmp/RFC_get/rfc_get_web_resp_${RANDOM}.html"
+  local WEB_RESP
+  WEB_RESP="$(mktemp /tmp/RFC_get/rfc_get_web_resp_XXXXXX.html)"
+  trap 'rm -f "$WEB_RESP"' EXIT
   local RFC_INDEX="/tmp/RFC_get/rfc_index.html"
   local isNum='^[0-9]+$'
   # Update RFC_INDEX if file does not exist
@@ -106,18 +108,18 @@ RFC_get()
   else
     ARG="$*"
     rfc_describe \
-      | grep -i "$ARG" \
-      > $WEB_RESP
+      | grep -i -F -- "$ARG" \
+      > "$WEB_RESP"
   fi
   # Format nicely and print
-  $SED_I -e '/Page [0-9]/,+2d; /page [0-9]/,+2d' ${WEB_RESP}
-  if grep -q '<!DOCTYPE html>' ${WEB_RESP}
+  $SED_I -e '/Page [0-9]/,+2d; /page [0-9]/,+2d' "${WEB_RESP}"
+  if grep -q '<!DOCTYPE html>' "${WEB_RESP}"
   then
     echo "Error retrieving RFC $1"
     echo "Please create github issue at https://github.com/chubin/cheat.sh/issues"
     return 2
   else
-    cat -s ${WEB_RESP}
+    cat -s "${WEB_RESP}"
     return 0
   fi
 )

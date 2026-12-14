@@ -109,6 +109,14 @@ class AdapterRfc(CommandAdapter):
         if topic.startswith("rfc/"):
             topic = topic[4:]
 
+        topic = topic.strip()
+        if topic.lower() in (":list", ":describe", ":help", ":usage"):
+            return cmd + [topic.lower()]
+
+        topic = re.sub(r"[^a-zA-Z0-9._ -]+", " ", topic).strip().lstrip("-")
+        if not topic:
+            return []
+
         return cmd + [topic]
 
     def _get_list(self, prefix=None):

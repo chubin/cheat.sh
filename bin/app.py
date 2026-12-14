@@ -210,22 +210,15 @@ def get_answer_language(request):
 
 
 def _proxy(*args, **kwargs):
-    # print "method=", request.method,
-    # print "url=", request.url.replace('/:shell-x/', ':3000/')
-    # print "headers=", {key: value for (key, value) in request.headers if key != 'Host'}
-    # print "data=", request.get_data()
-    # print "cookies=", request.cookies
-    # print "allow_redirects=", False
+    if os.environ.get("CHEATSH_ENABLE_SHELLX_PROXY") != "1":
+        return Response("Forbidden\n", 403, mimetype="text/plain")
 
-    url_before, url_after = request.url.split("/:shell-x/", 1)
-    url = url_before + ":3000/"
+    _, url_after = request.url.split("/:shell-x/", 1)
 
     if "q" in request.args:
         url_after = "?" + "&".join("arg=%s" % x for x in request.args["q"].split())
 
-    url += url_after
-    print(url)
-    print(request.get_data())
+    url = "http://127.0.0.1:3000/" + url_after.lstrip("/")
     resp = requests.request(
         method=request.method,
         url=url,
