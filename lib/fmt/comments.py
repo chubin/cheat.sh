@@ -90,7 +90,7 @@ def _line_type(line):
     A line is considered to be code,
     if it starts with four spaces.
 
-    A line is considerer to be text if it is not
+    A line is considered to be text if it is not
     empty and is not code.
 
     If line is empty, it is considered to be

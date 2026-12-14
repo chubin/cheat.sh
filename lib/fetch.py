@@ -2,7 +2,7 @@
 Repositories fetch and update
 
 This module makes real network and OS interaction,
-and the adapters only say how exctly this interaction
+and the adapters only say how exactly this interaction
 should be done.
 
 Configuration parameters:
