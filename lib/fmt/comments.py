@@ -279,7 +279,8 @@ def code_blocks(text, wrap_lines=False, unindent_code=False):
     Split `text` into blocks of text and code.
     Return list of tuples TYPE, TEXT
     """
-    text = text.encode("utf-8")
+    if isinstance(text, bytes):
+        text = text.decode("utf-8")
 
     lines = [x.rstrip("\n") for x in text.splitlines()]
     lines_classes = zip(_classify_lines(lines), lines)
