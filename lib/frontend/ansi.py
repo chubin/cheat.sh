@@ -177,6 +177,7 @@ def _visualize(answers, request_options, search_mode=False):
                     and not request_options.get("add_comments")
                     and not request_options.get("remove_text")
                 ),
+                unindent_code=request_options.get("unindent_code"),
                 language=answer_dict.get("filetype"),
             )
 
