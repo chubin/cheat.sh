@@ -112,10 +112,9 @@ def find_answers_by_keyword(directory, keyword, options="", request_options=None
                 answer_text = answer_text.decode("utf-8")
 
             if match(answer_text, keyword, options_dict=options_dict):
+                if len(answers_found) >= CONFIG["search.limit"]:
+                    answers_found.append(_limited_entry())
+                    return answers_found
                 answers_found.append(answer_dict)
-
-        if len(answers_found) > CONFIG["search.limit"]:
-            answers_found.append(_limited_entry())
-            break
 
     return answers_found
