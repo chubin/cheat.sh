@@ -124,6 +124,7 @@ _CONFIG = {
     "path.workdir": _WORKDIR,
     "routing.pre": [
         ("^$", "search"),
+        ("^rosetta$", "rosetta"),
         ("^[^/]*/rosetta(/|$)", "rosetta"),
         ("^oeis/", "oeis"),
         ("^chmod/", "chmod"),

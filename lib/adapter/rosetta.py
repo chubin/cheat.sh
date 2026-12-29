@@ -119,12 +119,15 @@ class Rosetta(GitRepositoryAdapter):
 
         return answer
 
-    def _starting_page(self, query):
-        number_of_pages = self._rosetta_get_list(query)
-        answer = ("# %s pages available\n" "# use /:list to list") % number_of_pages
-        return answer
-
     def _get_page(self, topic, request_options=None):
+
+        if topic == self.__section_name:
+            return {
+                "format": "text",
+                "answer": "".join(
+                    f"{path}\n" for path in sorted(self.get_list()) if path != topic
+                ),
+            }
 
         if "/" not in topic:
             return self._rosetta_get_list(topic)
@@ -133,8 +136,8 @@ class Rosetta(GitRepositoryAdapter):
 
         # this part should be generalized
         # currently we just remove the name of the adapter from the path
-        if topic == self.__section_name:
-            return self._starting_page(topic)
+        if topic.rstrip("/") == self.__section_name:
+            return {"format": "text", "answer": self._get_task(lang, ":list")}
 
         if topic.startswith(self.__section_name + "/"):
             topic = topic[len(self.__section_name + "/") :]
