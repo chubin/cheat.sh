@@ -15,7 +15,10 @@ def parse_args(args):
     query = ""
     newargs = {}
     for key, val in args.items():
-        if val == "" or val == [] or val == [""]:
+        if isinstance(val, list):
+            # Match the first value returned by Flask's request.args.items().
+            val = val[0] if val else ""
+        if val == "":
             query += key
             continue
         if val == "True":
